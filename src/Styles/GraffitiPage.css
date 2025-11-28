@@ -1,0 +1,278 @@
+/* ===========================
+   Header
+   =========================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f2f2f2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+}
+
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-logo { width: 24px; height: 24px; object-fit: contain; }
+.brand-name { font-size: 1.2rem; color: #e333c9; font-weight: 700; }
+
+.nav { display: flex; align-items: center; gap: 20px; }
+.nav-link {
+  color: #670e5a; font-weight: 600; font-size: 1.05rem;
+  padding: 6px 12px; border-radius: 4px; text-decoration: none;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+.nav-link:hover { color: #a0a0a0; background-color: rgba(227,51,201,0.08); }
+
+/* ===========================
+   Graffiti Wall
+   =========================== */
+.graffiti-wall { width: 100%; min-height: 70vh; padding: 60px 20px; position: relative; }
+.graffiti-wall h2 { color: #670e5a; margin-bottom: 12px; }
+.clear-wall-button {
+  background-color: #e333c9; color: #ffffff; border: none;
+  padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-bottom: 12px;
+}
+.clear-wall-button:hover { background-color: #670e5a; }
+
+.wall-canvas { position: relative; width: 100%; height: 500px; border: 2px solid #a0a0a0; overflow: hidden; }
+.wall-background { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+.wall-item { position: absolute; transform: translate(-50%, -50%); font-weight: bold; color: #000000; z-index: 1; }
+.wall-item span, .wall-item img { filter: drop-shadow(0 2px 2px rgba(0,0,0,0.25)); }
+.wall-item img { width: clamp(40px, 6vw, 80px); height: clamp(40px, 6vw, 80px); user-select: none; -webkit-user-drag: none; }
+
+/* ===========================
+   Popups
+   =========================== */
+.popup-menu, .text-input-popup, .sticker-picker-popup { z-index: 2; animation: popIn 180ms ease-out; }
+@keyframes popIn { from { opacity: 0; transform: translateY(6px) scale(0.98);} to { opacity: 1; transform: translateY(0) scale(1);} }
+
+.popup-menu {
+  position: absolute; background-color: #ffffff; border: 1px solid #a0a0a0;
+  padding: 8px; display: flex; flex-direction: column; gap: 6px;
+}
+.popup-menu button { background-color: #e333c9; color: #ffffff; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+.popup-menu button:hover { background-color: #670e5a; }
+
+.text-input-popup {
+  position: absolute; background-color: #ffffff; border: 1px solid #a0a0a0;
+  padding: 8px; display: flex; gap: 6px;
+}
+.text-input-popup input { padding: 6px; border: 1px solid #a0a0a0; border-radius: 4px; }
+.text-input-popup button { background-color: #43ffa4; color: #000000; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+
+.text-counter {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: rgba(103,14,90,0.9);
+}
+
+.sticker-picker-popup {
+  position: absolute; background-color: #ffffff; border: 2px solid #e333c9;
+  padding: 12px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  max-height: 300px; overflow-y: auto;
+}
+.sticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 240px; }
+.sticker-picker-popup img {
+  width: 50px; height: 50px; cursor: pointer; object-fit: contain;
+  border: 2px solid #ccc; border-radius: 6px; transition: all 0.2s ease;
+}
+.sticker-picker-popup img:hover { border-color: #e333c9; transform: scale(1.1); }
+
+/* ===========================
+   About
+   =========================== */
+.about-section {
+  /* About section card; JS drives a continuous reveal via intersectionRatio */
+  background-color: #43ffa4;
+  color: #670e5a;
+  max-width: 1460px;
+  margin: 160px auto;
+  padding: 64px 48px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  border-radius: 12px;
+  transition: transform 360ms cubic-bezier(.2,.9,.3,1), box-shadow 360ms cubic-bezier(.2,.9,.3,1);
+}
+.about-section h2 { margin-bottom: 16px; color: #670e5a; }
+.about-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.about-text {
+  flex: 1;
+  margin-right: 20px;
+  font-family: Inter, Roboto, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-weight: 500;
+  color: #670e5a;
+}
+.about-text { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+
+.about-left-header { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 10px; }
+.about-left-header h3 { margin: 0; font-size: 2rem; color: #670e5a; font-weight: 700; }
+.decorative-line {
+  width: 64%;
+  max-width: 360px;
+  height: 4px;
+  background: linear-gradient(90deg, #e333c9, #670e5a);
+  border-radius: 4px;
+  /* vertical breathing room */
+  margin: 14px 0 18px;
+}
+
+@media (max-width: 900px) {
+  .about-text { padding: 0 12px; text-align: center; }
+  .decorative-line { width: 48%; }
+}
+.about-image {
+  /* Portrait crop container for the crew photo */
+  width: 44%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 760px;
+  min-height: 560px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.28);
+  background: linear-gradient(180deg, #eafcec, #83ff9c);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.10);
+}
+
+.about-image .crew-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* cover keeps the image cropped to fill the taller box */
+  object-position: center top; /* prefer top of the photo so faces are visible */
+  display: block;
+}
+
+/* Responsive height adjustments: keep it large on desktop, step down on smaller viewports */
+.about-image .crew-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Responsive height adjustments: keep it large on desktop, step down on smaller viewports */
+/* Responsive: keep portrait impression but adapt widths/heights */
+@media (min-width: 1600px) {
+  .about-image { height: 860px; }
+}
+
+@media (max-width: 1200px) {
+  .about-image { height: 680px; max-width: 460px; }
+}
+
+@media (max-width: 900px) {
+  /* stack vertically on smaller screens so the image becomes full width and shorter */
+  .about-container { flex-direction: column-reverse; }
+  .about-image { width: 100%; max-width: none; height: 520px; }
+}
+
+@media (max-width: 480px) {
+  .about-image { height: 420px; margin-top: 12px; }
+}
+
+/* About section: initial hidden state and transition. The JS continuous observer updates inline
+   transform/opacity/box-shadow during scroll for a smooth, ratio-driven reveal. */
+.about-section.animate-on-scroll {
+  transform-origin: center center;
+  will-change: transform, opacity, box-shadow;
+  transform: translateY(40px) scale(0.88);
+  opacity: 0;
+  transition: transform 760ms cubic-bezier(.16,.84,.24,1), box-shadow 760ms cubic-bezier(.16,.84,.24,1), opacity 420ms ease;
+}
+
+.about-section.animate-on-scroll.in-view {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  box-shadow: 0 28px 60px rgba(0,0,0,0.22);
+  z-index: 3;
+}
+
+/* ===========================
+   Tricks
+   =========================== */
+.tricks-section { padding: 60px 20px; }
+.tricks-section h2 { color: #670e5a; margin-bottom: 20px; }
+.tricks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.trick-box {
+  background-color: #e333c9; color: #ffffff; padding: 20px; text-align: center;
+  border-radius: 6px; cursor: pointer; transition: transform 0.2s ease;
+}
+.trick-box:hover { transform: scale(1.05); }
+
+/* Modal */
+.trick-modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.trick-modal-content {
+  background: #ffffff; color: #670e5a; padding: 20px; max-width: 800px; width: 90%;
+  border-radius: 8px; box-shadow: 0 12px 28px rgba(0,0,0,0.2); animation: modalIn 220ms ease-out;
+}
+@keyframes modalIn { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);} }
+.trick-columns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.trick-modal-actions { margin-top: 16px; display: flex; justify-content: flex-end; }
+.modal-close {
+  background: #e333c9; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer;
+}
+.modal-close:hover { background: #670e5a; }
+
+/* ===========================
+   Global smooth scrolling + reveal
+   =========================== */
+html { scroll-behavior: smooth; }
+.animate-on-scroll {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 520ms cubic-bezier(.2,.9,.3,1), transform 520ms cubic-bezier(.2,.9,.3,1);
+  will-change: opacity, transform;
+}
+.animate-on-scroll.in-view { opacity: 1; transform: translateY(0); }
+.animate-stagger > .animate-on-scroll { transition-delay: calc(var(--i, 0) * 60ms); }
+
+/* ===========================
+   Section separator
+   =========================== */
+.section-separator { width: 100%; line-height: 0; display: block; margin: 0; color: #e333c9; }
+.section-separator svg { display: block; width: 100%; height: 72px; }
+@media (max-width: 600px) { .section-separator svg { height: 48px; } .section-separator path { stroke-width: 4; } }
+
+/* ===========================
+   Footer
+   =========================== */
+.site-footer {
+  background: linear-gradient(90deg, #7a0083, #c7c7c7);
+  color: #ffffff; padding: 40px 20px;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;
+}
+.footer-links {
+  display: flex; flex-direction: column; gap: 8px; justify-self: start; align-items: flex-start; padding-left: 12px;
+}
+.footer-links a, .footer-links button { color: #ffffff; background: none; border: none; cursor: pointer; text-align: left; }
+/* This is where your Form starts */
+.footer-form { display: flex; flex-direction: column; gap: 8px; }
+.footer-form input, .footer-form textarea { padding: 8px; border: 1px solid #c7c7c7; border-radius: 4px; }
+.footer-form button { background-color: #7a0083; color: #ffffff; border: none; padding: 10px; font-weight: bold; cursor: pointer; }
+/* This is where your Form ends */
+
+/* ===========================
+   Subtle hover lift (global)
+   =========================== */
+.clear-wall-button,
+.popup-menu button,
+.text-input-popup button,
+.footer-form button,
+.nav-link {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.clear-wall-button:hover,
+.popup-menu button:hover,
+.text-input-popup button:hover,
+.footer-form button:hover,
+.nav-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}

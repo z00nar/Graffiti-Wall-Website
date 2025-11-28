@@ -1,0 +1,96 @@
+/* App.css */
+
+/* Header container */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #ffffff;
+  border-bottom: 1px solid #a0a0a0; /* subtle separation */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+}
+
+/* Brand (left side) */
+.brand-logo {
+  width: 20px;   /* smaller size */
+  height: 20px;
+  object-fit: contain;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* tighter spacing between logo and text */
+}
+
+.brand-name {
+  font-size: 1rem; /* keep text readable but balanced with smaller logo */
+  color: #e333c9;
+  font-weight: 700;
+}
+
+
+/* Navigation (right side) */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-link {
+  color: #670e5a;         /* deep purple text */
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.nav-link:hover {
+  color: #a0a0a0;         /* slightly darker hue on hover */
+  background-color: rgba(227, 51, 201, 0.08); /* faint pink wash for smooth feel */
+}
+
+/* Optional: smaller screens */
+@media (max-width: 640px) {
+  .site-header {
+    padding: 8px 14px;
+  }
+  .nav {
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+
+footer {
+  background: linear-gradient(90deg, #7a0083, #c7c7c7);
+  color: #ffffff;
+  padding: 20px;
+}
+
+footer form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+footer input,
+footer textarea {
+  padding: 8px;
+  border: 1px solid #c7c7c7;
+  border-radius: 4px;
+}
+
+footer button {
+  background-color: #7a0083;
+  color: #ffffff;
+  border: none;
+  padding: 10px;
+  font-weight: bold;
+}
